@@ -168,7 +168,7 @@ Event-Ticketing-System/
 ├── pom.xml
 ├── README.md
 └── .gitignore
-
+---
 📋 Prerequisites
 
 Before running the project, install:
@@ -192,6 +192,7 @@ java -version
 Verify Maven:
 
 mvn -version
+---
 🗄️ Database Setup
 
 The project includes SQL scripts for creating and seeding the database.
@@ -222,7 +223,7 @@ The same SQL files are also available inside:
 src/main/resources/database/
 
 Spring Boot automatically executes these scripts during application startup.
-
+---
 ⚙️ Database Configuration
 
 Open:
@@ -240,6 +241,7 @@ Update the username and password according to your MySQL installation.
 The database name is:
 
 event_ticketing_db
+---
 ▶️ Running the Project Locally
 Step 1 — Clone the repository
 git clone https://github.com/Bhumika1604/Event-Ticketing-Platform-with-load-Handling-.git
@@ -255,6 +257,7 @@ Or run the generated JAR:
 java -jar target/*.jar
 Step 5 — Open the application
 http://localhost:8080
+---
 🔐 Demo Login Credentials
 Admin
 Email: admin@eventticket.com
@@ -264,6 +267,7 @@ Email: user@eventticket.com
 Password: user123
 
 For production use, change demo credentials and configure secure secrets.
+---
 
 💳 Payment Configuration
 
@@ -297,6 +301,7 @@ razorpay.key.id=YOUR_TEST_KEY
 razorpay.key.secret=YOUR_TEST_SECRET
 
 Never commit real API keys or passwords to GitHub.
+---
 
 📧 Email Configuration
 
@@ -314,6 +319,7 @@ app.mail.enabled=true
 For normal demo usage:
 
 app.mail.enabled=false
+---
 🔒 Security
 
 The application uses Spring Security for authentication and authorization.
@@ -332,6 +338,7 @@ Roles:
 
 ROLE_USER
 ROLE_ADMIN
+---
 ⚡ Load Handling Architecture
 
 One of the important features of EventTix is safe concurrent ticket booking.
@@ -391,7 +398,7 @@ spring.datasource.hikari.minimum-idle=5
 spring.datasource.hikari.connection-timeout=20000
 
 This allows the application to efficiently manage multiple database connections under concurrent requests.
-
+---
 📊 Load Handling Testing
 
 The booking system can be tested using a load-testing tool such as Apache JMeter.
@@ -417,7 +424,7 @@ Available Tickets >= 0
 and the number of successful bookings must never exceed the available ticket capacity.
 
 This demonstrates that the system is designed to prevent overselling during concurrent booking requests.
-
+---
 🧠 Caching
 
 Spring Cache is used for frequently accessed event data.
@@ -434,7 +441,7 @@ Updated
 Deleted
 
 This reduces unnecessary database queries and improves application performance.
-
+---
 🎨 User Interface
 
 The application uses a responsive dark glassmorphism UI.
@@ -458,6 +465,7 @@ Booking forms
 Payment pages
 Responsive tables
 Event details pages
+---
 ☁️ Deployment
 
 The application can be deployed using Docker-compatible hosting platforms such as Render.
@@ -479,7 +487,7 @@ DATABASE_PASSWORD
 and any required payment/email configuration.
 
 Do not hardcode production database credentials or API secrets in source code.
-
+---
 🌐 Deployment Architecture
                 Internet
                     │
@@ -504,6 +512,7 @@ Do not hardcode production database credentials or API secrets in source code.
         ├── Events
         ├── Bookings
         └── Payments
+---
 🔄 Booking Workflow
 User Login
     ↓
@@ -532,6 +541,7 @@ Update Dashboard
 Update Booking History
     ↓
 Ticket Confirmed
+---
 📌 Main Modules
 Public Module
 Home
@@ -567,6 +577,7 @@ Optimistic locking
 Transaction management
 Connection pooling
 Ticket availability protection
+---
 🧪 Testing
 
 The project can be tested at multiple levels:
@@ -602,6 +613,7 @@ Booking records
 Payment records
 Ticket availability
 Foreign-key relationships
+---
 📂 Important Files
 File	Purpose
 pom.xml	Maven dependencies and project configuration
@@ -614,6 +626,7 @@ BookingServiceImpl.java	Booking and concurrency logic
 PaymentServiceImpl.java	Payment processing
 EventRepository.java	Event database operations
 BookingRepository.java	Booking database operations
+---
 🚀 Future Enhancements
 
 Possible future improvements include:
@@ -630,6 +643,7 @@ Kubernetes deployment
 CI/CD pipeline
 Distributed load testing
 Real payment gateway production integration
+---
 🤝 Contributing
 
 Contributions are welcome.
@@ -646,6 +660,7 @@ git commit -m "Add new feature"
 6. Push the branch
 git push origin feature-name
 7. Create a Pull Request
+---
 ⚠️ Security Notes
 
 Never commit:
@@ -657,13 +672,14 @@ Production credentials
 API tokens
 
 Use environment variables for sensitive production configuration.
+---
 
 📄 License
 
 This project is open source and can be used for educational and learning purposes.
 
 If you use or modify this project, please provide appropriate credit to the original project.
-
+---
 👩‍💻 Author
 
 Bhumika Patil
