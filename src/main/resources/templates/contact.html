@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Contact Us')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="hero-section" style="padding: 80px 0;">
+    <div class="container text-center position-relative" data-aos="fade-up">
+        <h1 class="hero-title">Get In <span class="hero-gradient-text">Touch</span></h1>
+        <p class="hero-subtitle mx-auto">Have a question about an event or booking? We'd love to hear from you.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-5" data-aos="fade-right">
+            <div class="glass-card p-4 h-100">
+                <h5 class="fw-bold mb-4"><i class="bi bi-chat-dots me-2 text-gradient"></i>Contact Information</h5>
+                <p class="text-muted mb-3"><i class="bi bi-geo-alt me-2"></i>Nashik, Maharashtra, India</p>
+                <p class="text-muted mb-3"><i class="bi bi-envelope me-2"></i>support@eventtix.com</p>
+                <p class="text-muted mb-3"><i class="bi bi-telephone me-2"></i>+91 98765 43210</p>
+                <p class="text-muted mb-4"><i class="bi bi-clock me-2"></i>Mon - Sat, 9:00 AM - 7:00 PM IST</p>
+                <div class="footer-social">
+                    <a href="https://facebook.com" target="_blank" rel="noopener"><i class="bi bi-facebook"></i></a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://instagram.com" target="_blank" rel="noopener"><i class="bi bi-instagram"></i></a>
+                    <a href="https://linkedin.com" target="_blank" rel="noopener"><i class="bi bi-linkedin"></i></a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-7" data-aos="fade-left">
+            <div class="glass-card p-4">
+                <div class="alert alert-success alert-auto-dismiss" th:if="${success}">
+                    <i class="bi bi-check-circle me-2"></i>Thank you! Your message has been sent successfully.
+                </div>
+                <form th:action="@{/contact}" th:object="${contactMessage}" method="post">
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Full Name</label>
+                            <input type="text" th:field="*{name}" class="form-control form-control-glass" placeholder="John Doe" required/>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Email Address</label>
+                            <input type="email" th:field="*{email}" class="form-control form-control-glass" placeholder="john@example.com" required/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted small">Subject</label>
+                            <input type="text" th:field="*{subject}" class="form-control form-control-glass" placeholder="How can we help?"/>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label text-muted small">Message</label>
+                            <textarea th:field="*{message}" rows="5" class="form-control form-control-glass" placeholder="Write your message here..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-gradient w-100"><i class="bi bi-send me-2"></i>Send Message</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

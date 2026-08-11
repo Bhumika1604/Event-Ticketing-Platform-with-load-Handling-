@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Manage Users')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('users')}"></div>
+
+        <main class="col-lg-10 py-5">
+            <div class="mb-4" data-aos="fade-up">
+                <h2 class="fw-bold">Manage Users</h2>
+                <p class="text-muted">View, enable/disable or remove user accounts</p>
+            </div>
+
+            <div class="table-responsive glass-card p-3" data-aos="fade-up">
+                <table class="table table-glass mb-0 align-middle">
+                    <thead>
+                    <tr>
+                        <th>Name</th>
+                        <th>Email</th>
+                        <th>Phone</th>
+                        <th>Role</th>
+                        <th>Status</th>
+                        <th>Joined</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="u : ${users}">
+                        <td th:text="${u.name}">Name</td>
+                        <td th:text="${u.email}">Email</td>
+                        <td th:text="${u.phone}">Phone</td>
+                        <td>
+                            <span th:if="${u.role.name() == 'ADMIN'}" class="badge-category">Admin</span>
+                            <span th:unless="${u.role.name() == 'ADMIN'}" class="badge-status-pending">User</span>
+                        </td>
+                        <td>
+                            <span th:if="${u.enabled}" class="badge-status-confirmed">Enabled</span>
+                            <span th:unless="${u.enabled}" class="badge-status-cancelled">Disabled</span>
+                        </td>
+                        <td th:text="${#temporals.format(u.createdAt, 'dd MMM yyyy')}">Date</td>
+                        <td>
+                            <form th:action="@{/admin/users/toggle/{id}(id=${u.id})}" method="post" class="d-inline">
+                                <button type="submit" class="btn btn-outline-glass btn-sm me-1">
+                                    <i class="bi" th:classappend="${u.enabled} ? 'bi-slash-circle' : 'bi-check-circle'"></i>
+                                </button>
+                            </form>
+                            <form th:action="@{/admin/users/delete/{id}(id=${u.id})}" method="post" class="d-inline"
+                                  th:if="${u.role.name() != 'ADMIN'}"
+                                  onsubmit="return confirm('Delete this user account?');">
+                                <button type="submit" class="btn btn-outline-glass btn-sm text-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

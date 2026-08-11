@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/head :: head(${event.title})}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="container py-5">
+    <div class="row g-5">
+        <div class="col-lg-7" data-aos="fade-up">
+            <img th:src="${event.imageUrl}" class="w-100 rounded-4 mb-4" style="max-height:420px;object-fit:cover;" th:alt="${event.title}"/>
+            <span class="badge-category mb-3 d-inline-block" th:text="${event.category.name}">Category</span>
+            <h1 class="fw-bold mb-3" th:text="${event.title}">Event Title</h1>
+            <p class="text-muted" th:text="${event.description}">Description</p>
+
+            <div class="glass-card p-4 mt-4">
+                <h5 class="fw-bold mb-3"><i class="bi bi-info-circle me-2"></i>Event Info</h5>
+                <div class="row g-3">
+                    <div class="col-md-6">
+                        <i class="bi bi-geo-alt me-2 text-gradient"></i><strong>Venue:</strong>
+                        <span th:text="${event.venue} + ', ' + ${event.city}">Venue</span>
+                    </div>
+                    <div class="col-md-6">
+                        <i class="bi bi-calendar3 me-2 text-gradient"></i><strong>Date:</strong>
+                        <span th:text="${#temporals.format(event.eventDate, 'dd MMMM yyyy')}">Date</span>
+                    </div>
+                    <div class="col-md-6">
+                        <i class="bi bi-clock me-2 text-gradient"></i><strong>Time:</strong>
+                        <span th:text="${#temporals.format(event.eventTime, 'hh:mm a')}">Time</span>
+                    </div>
+                    <div class="col-md-6">
+                        <i class="bi bi-ticket-perforated me-2 text-gradient"></i><strong>Available:</strong>
+                        <span th:text="${event.availableTickets} + ' / ' + ${event.totalTickets}">0</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="col-lg-5" data-aos="fade-up" data-aos-delay="100">
+            <div class="glass-card p-4 sticky-top" style="top: 100px;">
+                <h6 class="text-muted mb-1">Price per ticket</h6>
+                <h2 class="fw-bold mb-4">&#8377; <span th:text="${event.price}">0</span></h2>
+
+                <div th:if="${event.availableTickets > 0 and event.active}">
+                    <div sec:authorize="isAuthenticated()">
+                        <a th:href="@{/booking/new/{id}(id=${event.id})}" class="btn btn-gradient btn-lg w-100">
+                            <i class="bi bi-ticket-perforated-fill me-2"></i>Book Ticket
+                        </a>
+                    </div>
+                    <div sec:authorize="!isAuthenticated()">
+                        <a th:href="@{/login}" class="btn btn-gradient btn-lg w-100">
+                            <i class="bi bi-box-arrow-in-right me-2"></i>Login to Book
+                        </a>
+                        <p class="text-muted small text-center mt-2 mb-0">You need an account to book tickets</p>
+                    </div>
+                </div>
+                <div th:unless="${event.availableTickets > 0 and event.active}">
+                    <button class="btn btn-outline-glass btn-lg w-100" disabled>
+                        <i class="bi bi-x-circle me-2"></i>Sold Out
+                    </button>
+                </div>
+
+                <hr class="border-secondary my-4"/>
+                <p class="small text-muted mb-2"><i class="bi bi-shield-check me-2"></i>Secure simulated checkout (demo mode)</p>
+                <p class="small text-muted mb-2"><i class="bi bi-envelope-check me-2"></i>Instant email confirmation</p>
+                <p class="small text-muted mb-0"><i class="bi bi-arrow-repeat me-2"></i>Real-time availability</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

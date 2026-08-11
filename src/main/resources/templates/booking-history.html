@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Booking History')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="container py-5">
+    <div class="mb-4" data-aos="fade-up">
+        <div class="divider-gradient"></div>
+        <h2 class="section-title">Booking History</h2>
+        <p class="section-subtitle">All your past and upcoming bookings in one place</p>
+    </div>
+
+    <div class="table-responsive glass-card p-3" data-aos="fade-up" th:if="${not #lists.isEmpty(bookings)}">
+        <table class="table table-glass mb-0 align-middle">
+            <thead>
+            <tr>
+                <th>Reference</th>
+                <th>Event</th>
+                <th>Venue</th>
+                <th>Event Date</th>
+                <th>Qty</th>
+                <th>Amount</th>
+                <th>Booked On</th>
+                <th>Status</th>
+            </tr>
+            </thead>
+            <tbody>
+            <tr th:each="b : ${bookings}">
+                <td th:text="${b.bookingReference}">EVT-XXXX</td>
+                <td th:text="${b.event.title}">Event</td>
+                <td th:text="${b.event.venue} + ', ' + ${b.event.city}">Venue</td>
+                <td th:text="${#temporals.format(b.event.eventDate, 'dd MMM yyyy')}">Date</td>
+                <td th:text="${b.quantity}">1</td>
+                <td>&#8377; <span th:text="${b.totalAmount}">0</span></td>
+                <td th:text="${#temporals.format(b.bookingDate, 'dd MMM yyyy, hh:mm a')}">Booked</td>
+                <td><span th:class="'badge-status-' + ${#strings.toLowerCase(b.status)}" th:text="${b.status}">Status</span></td>
+            </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <div class="glass-card p-5 text-center" th:if="${#lists.isEmpty(bookings)}" data-aos="fade-up">
+        <i class="bi bi-inbox display-4 text-muted mb-3 d-block"></i>
+        <h5>No bookings yet</h5>
+        <p class="text-muted">Start exploring events and book your first ticket!</p>
+        <a th:href="@{/events}" class="btn btn-gradient">Browse Events</a>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

@@ -1,0 +1,480 @@
+:root {
+  --bg-primary: #0a0e17;
+  --bg-secondary: #10151f;
+  --bg-card: rgba(255, 255, 255, 0.04);
+  --border-glass: rgba(255, 255, 255, 0.08);
+  --accent-purple: #7c3aed;
+  --accent-pink: #ec4899;
+  --accent-blue: #3b82f6;
+  --accent-cyan: #06b6d4;
+  --text-primary: #f1f5f9;
+  --text-muted: #94a3b8;
+  --gradient-primary: linear-gradient(135deg, #7c3aed 0%, #ec4899 100%);
+  --gradient-secondary: linear-gradient(135deg, #3b82f6 0%, #06b6d4 100%);
+  --gradient-hero: linear-gradient(135deg, rgba(124,58,237,0.35) 0%, rgba(236,72,153,0.25) 50%, rgba(10,14,23,0.9) 100%);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  background-color: var(--bg-primary);
+  color: var(--text-primary);
+  font-family: 'Segoe UI', 'Inter', system-ui, -apple-system, sans-serif;
+  min-height: 100vh;
+}
+
+a { text-decoration: none; }
+
+::selection { background: var(--accent-purple); color: #fff; }
+
+/* ---------- Navbar ---------- */
+.navbar-glass {
+  background: rgba(10, 14, 23, 0.75);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-glass);
+  position: sticky;
+  top: 0;
+  z-index: 1030;
+}
+
+.navbar-brand-gradient {
+  font-weight: 800;
+  font-size: 1.5rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.nav-link-custom {
+  color: var(--text-muted) !important;
+  font-weight: 500;
+  margin: 0 6px;
+  padding: 8px 14px !important;
+  border-radius: 8px;
+  transition: all 0.25s ease;
+}
+
+.nav-link-custom:hover, .nav-link-custom.active {
+  color: #fff !important;
+  background: rgba(124, 58, 237, 0.15);
+}
+
+.btn-gradient {
+  background: var(--gradient-primary);
+  border: none;
+  color: #fff !important;
+  font-weight: 600;
+  padding: 10px 24px;
+  border-radius: 10px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 10px 25px rgba(124, 58, 237, 0.4);
+  color: #fff !important;
+}
+
+.btn-outline-glass {
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary) !important;
+  background: rgba(255,255,255,0.03);
+  border-radius: 10px;
+  font-weight: 500;
+  padding: 9px 22px;
+  transition: all 0.2s ease;
+}
+
+.btn-outline-glass:hover {
+  background: rgba(255,255,255,0.08);
+  border-color: var(--accent-purple);
+  color: #fff !important;
+}
+
+/* ---------- Glass cards ---------- */
+.glass-card {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 18px;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+}
+
+.glass-card:hover {
+  transform: translateY(-6px);
+  border-color: rgba(124, 58, 237, 0.4);
+  box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+}
+
+/* ---------- Hero ---------- */
+.hero-section{
+    position: relative;
+    padding: 120px 0 90px;
+    overflow: hidden;
+
+    background:
+        linear-gradient(rgba(10,14,23,.65), rgba(10,14,23,.65)),
+        url('/images/Hero.jpg');
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+.hero-section::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 20% 20%, rgba(124,58,237,0.25), transparent 40%),
+              radial-gradient(circle at 80% 80%, rgba(236,72,153,0.2), transparent 40%);
+  pointer-events: none;
+}
+
+.hero-title {
+  font-size: 3.2rem;
+  font-weight: 800;
+  line-height: 1.15;
+}
+
+.hero-gradient-text {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.hero-subtitle {
+  color: var(--text-muted);
+  font-size: 1.15rem;
+  max-width: 620px;
+}
+
+/* ---------- Section titles ---------- */
+.section-title {
+  font-weight: 800;
+  font-size: 2.1rem;
+  margin-bottom: 8px;
+}
+
+.section-subtitle {
+  color: var(--text-muted);
+  margin-bottom: 40px;
+}
+
+/* ---------- Event card ---------- */
+.event-card-img {
+  height: 200px;
+  object-fit: cover;
+  border-radius: 18px 18px 0 0;
+}
+
+.badge-category {
+  background: rgba(124, 58, 237, 0.2);
+  color: #c4b5fd;
+  border: 1px solid rgba(124, 58, 237, 0.4);
+  font-weight: 600;
+  padding: 5px 12px;
+  border-radius: 20px;
+  font-size: 0.78rem;
+}
+
+.price-tag {
+  background: var(--gradient-secondary);
+  color: #fff;
+  font-weight: 700;
+  padding: 4px 14px;
+  border-radius: 20px;
+  font-size: 0.9rem;
+}
+
+/* ---------- Category pill ---------- */
+.category-pill {
+  background: var(--bg-card);
+  border: 1px solid var(--border-glass);
+  border-radius: 16px;
+  padding: 28px 16px;
+  text-align: center;
+  color: var(--text-primary);
+  transition: all 0.3s ease;
+  display: block;
+}
+
+.category-pill:hover {
+  background: rgba(124,58,237,0.12);
+  border-color: var(--accent-purple);
+  transform: translateY(-4px);
+  color: #fff;
+}
+
+.category-pill i {
+  font-size: 2rem;
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* ---------- Footer ---------- */
+.footer-glass {
+  background: var(--bg-secondary);
+  border-top: 1px solid var(--border-glass);
+  padding: 50px 0 20px;
+  margin-top: 80px;
+}
+
+.footer-social a {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: rgba(255,255,255,0.05);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  margin-right: 10px;
+  transition: all 0.25s ease;
+}
+
+.footer-social a:hover {
+  background: var(--gradient-primary);
+  transform: translateY(-3px);
+  border-color: transparent;
+}
+
+.footer-link {
+  color: var(--text-muted);
+  display: block;
+  margin-bottom: 10px;
+  transition: color 0.2s ease;
+}
+.footer-glass p,
+.footer-glass span,
+.footer-glass li,
+.footer-glass h1,
+.footer-glass h2,
+.footer-glass h3,
+.footer-glass h4,
+.footer-glass h5,
+.footer-glass h6{
+    color:#d1d5db !important;
+}
+
+.footer-link{
+    color:#cbd5e1 !important;
+}
+
+.footer-link:hover{
+    color:white !important;
+}
+
+.footer-social i{
+    color:white !important;
+}
+
+.footer-link:hover { color: #fff; }
+
+/* ---------- Forms ---------- */
+.form-control-glass, .form-select-glass {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid var(--border-glass);
+  color: var(--text-primary);
+  input,
+textarea,
+select{
+    color:#ffffff !important;
+}
+
+input::placeholder,
+textarea::placeholder{
+    color:#9ca3af !important;
+}
+  border-radius: 10px;
+  padding: 10px 14px;
+}
+
+.form-control-glass:focus, .form-select-glass:focus {
+  background: rgba(255,255,255,0.06);
+  border-color: var(--accent-purple);
+  color: #fff;
+  box-shadow: 0 0 0 3px rgba(124,58,237,0.25);
+}
+
+.form-control-glass::placeholder { color: var(--text-muted); }
+
+.auth-card {
+  max-width: 460px;
+  margin: 60px auto;
+  padding: 40px;
+}
+
+/* ---------- Tables (Admin) ---------- */
+.table-glass {
+  background: var(--bg-card);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.table-glass thead {
+  background: rgba(124, 58, 237, 0.15);
+}
+
+.table-glass{
+    background:#161b22 !important;
+}
+
+.table-glass table{
+    color:#ffffff !important;
+}
+
+.table-glass thead th{
+    color:#ffffff !important;
+    background:#22293a !important;
+    font-weight:700;
+}
+
+.table-glass tbody td{
+    color:#e5e7eb !important;
+}
+
+.table-glass tbody tr:hover{
+    background:rgba(124,58,237,.08);
+}
+
+/* ---------- Stat cards ---------- */
+.stat-card {
+  padding: 28px;
+  border-radius: 18px;
+}
+
+.stat-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.6rem;
+  background: var(--gradient-primary);
+  color: #fff;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 800;
+}
+
+/* ---------- Badges for status ---------- */
+.badge-status-confirmed { background: rgba(34,197,94,0.15); color: #4ade80; border: 1px solid rgba(34,197,94,0.4); }
+.badge-status-pending { background: rgba(234,179,8,0.15); color: #facc15; border: 1px solid rgba(234,179,8,0.4); }
+.badge-status-cancelled, .badge-status-failed { background: rgba(239,68,68,0.15); color: #f87171; border: 1px solid rgba(239,68,68,0.4); }
+
+.badge-status-confirmed, .badge-status-pending, .badge-status-cancelled, .badge-status-failed {
+  padding: 5px 14px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.8rem;
+}
+
+/* ---------- Misc ---------- */
+.divider-gradient {
+  height: 3px;
+  width: 70px;
+  background: var(--gradient-primary);
+  border-radius: 4px;
+  margin-bottom: 20px;
+}
+
+.sidebar-admin {
+  background: var(--bg-card);
+  border-right: 1px solid var(--border-glass);
+  min-height: calc(100vh - 72px);
+  padding: 24px 0;
+}
+
+.sidebar-admin a {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 24px;
+  color: var(--text-muted);
+  font-weight: 500;
+  transition: all 0.2s ease;
+  border-left: 3px solid transparent;
+}
+
+.sidebar-admin a:hover, .sidebar-admin a.active {
+  color: #fff;
+  background: rgba(124,58,237,0.1);
+  border-left-color: var(--accent-purple);
+}
+
+.text-gradient {
+  background: var(--gradient-primary);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.qr-box {
+  background: #fff;
+  padding: 16px;
+  border-radius: 14px;
+  display: inline-block;
+}
+
+@media (max-width: 768px) {
+  .hero-title { font-size: 2.1rem; }
+  .hero-section { padding: 80px 0 60px; }
+}
+.text-muted{
+    color:#94a3b8 !important;
+}
+
+.text-secondary{
+    color:#cbd5e1 !important;
+}
+
+.text-white{
+    color:#ffffff !important;
+}
+h1,h2,h3,h4,h5,h6{
+    color:white !important;
+}
+
+p{
+    color:#d1d5db;
+}
+
+label{
+    color:#f1f5f9;
+}
+.sidebar-admin a{
+    color:#cbd5e1 !important;
+}
+
+.sidebar-admin a:hover{
+    color:white !important;
+}
+.btn{
+    color:white !important;
+}
+.glass-card{
+    color:white;
+}
+table tbody tr td{
+    color:#000000 !important;
+    background:transparent !important;
+    opacity:1 !important;
+}
+
+table tbody tr{
+    opacity:1 !important;
+}
+
+.table{
+    color:#000 !important;
+}

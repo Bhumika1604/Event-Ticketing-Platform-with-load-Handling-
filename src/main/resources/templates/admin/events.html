@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Manage Events')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('events')}"></div>
+
+        <main class="col-lg-10 py-5">
+            <div class="d-flex justify-content-between align-items-center mb-4" data-aos="fade-up">
+                <div>
+                    <h2 class="fw-bold">Manage Events</h2>
+                    <p class="text-muted mb-0">Create, edit and manage all events</p>
+                </div>
+                <a th:href="@{/admin/events/new}" class="btn btn-gradient"><i class="bi bi-plus-lg me-2"></i>Add Event</a>
+            </div>
+
+            <div class="table-responsive glass-card p-3" data-aos="fade-up">
+                <table class="table table-glass mb-0 align-middle">
+                    <thead>
+                    <tr>
+                        <th>Title</th>
+                        <th>Category</th>
+                        <th>City</th>
+                        <th>Date</th>
+                        <th>Price</th>
+                        <th>Available</th>
+                        <th>Status</th>
+                        <th>Actions</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="event : ${events}">
+                        <td th:text="${event.title}">Title</td>
+                        <td th:text="${event.category.name}">Category</td>
+                        <td th:text="${event.city}">City</td>
+                        <td th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy')}">Date</td>
+                        <td>&#8377; <span th:text="${event.price}">0</span></td>
+                        <td th:text="${event.availableTickets} + ' / ' + ${event.totalTickets}">0 / 0</td>
+                        <td>
+                            <span th:if="${event.active}" class="badge-status-confirmed">Active</span>
+                            <span th:unless="${event.active}" class="badge-status-cancelled">Inactive</span>
+                        </td>
+                        <td>
+                            <a th:href="@{/admin/events/edit/{id}(id=${event.id})}" class="btn btn-outline-glass btn-sm me-1">
+                                <i class="bi bi-pencil"></i>
+                            </a>
+                            <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-outline-glass btn-sm me-1" target="_blank">
+                                <i class="bi bi-eye"></i>
+                            </a>
+                            <form th:action="@{/admin/events/delete/{id}(id=${event.id})}" method="post" class="d-inline"
+                                  onsubmit="return confirm('Delete this event permanently?');">
+                                <button type="submit" class="btn btn-outline-glass btn-sm text-danger">
+                                    <i class="bi bi-trash"></i>
+                                </button>
+                            </form>
+                        </td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

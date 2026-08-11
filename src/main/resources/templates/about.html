@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('About Us')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="hero-section" style="padding: 80px 0;">
+    <div class="container text-center position-relative" data-aos="fade-up">
+        <h1 class="hero-title">About <span class="hero-gradient-text">EventTix</span></h1>
+        <p class="hero-subtitle mx-auto">We're on a mission to connect people with unforgettable live experiences.</p>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4 align-items-center">
+        <div class="col-lg-6" data-aos="fade-right">
+            <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=800" class="w-100 rounded-4" alt="Concert crowd"/>
+        </div>
+        <div class="col-lg-6" data-aos="fade-left">
+            <div class="divider-gradient"></div>
+            <h2 class="section-title">Who We Are</h2>
+            <p class="text-muted">EventTix is a modern event ticketing platform built to make discovering and
+                booking live events effortless. From music festivals to cricket finals, comedy nights to tech
+                summits, we bring together organizers and fans on one seamless platform.</p>
+            <p class="text-muted">Our platform is engineered for reliability at scale &mdash; using database-level
+                locking and connection pooling to guarantee that when tickets sell out, they really do sell out
+                fairly, even under heavy concurrent demand.</p>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="row g-4 text-center">
+        <div class="col-md-4" data-aos="zoom-in">
+            <div class="glass-card p-4 h-100">
+                <i class="bi bi-lightning-charge display-5 text-gradient mb-3 d-block"></i>
+                <h5 class="fw-bold">Fast &amp; Reliable</h5>
+                <p class="text-muted small">Optimized booking flow with load-safe concurrency handling.</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="100">
+            <div class="glass-card p-4 h-100">
+                <i class="bi bi-shield-check display-5 text-gradient mb-3 d-block"></i>
+                <h5 class="fw-bold">Secure Payments</h5>
+                <p class="text-muted small">Simulated secure checkout for UPI, cards and net banking (demo/college project mode — no real payment gateway is contacted).</p>
+            </div>
+        </div>
+        <div class="col-md-4" data-aos="zoom-in" data-aos-delay="200">
+            <div class="glass-card p-4 h-100">
+                <i class="bi bi-headset display-5 text-gradient mb-3 d-block"></i>
+                <h5 class="fw-bold">24/7 Support</h5>
+                <p class="text-muted small">Our team is always here to help with your bookings.</p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

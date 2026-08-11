@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Manage Bookings')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('bookings')}"></div>
+
+        <main class="col-lg-10 py-5">
+            <div class="mb-4" data-aos="fade-up">
+                <h2 class="fw-bold">Manage Bookings</h2>
+                <p class="text-muted">All bookings placed across the platform</p>
+            </div>
+
+            <div class="table-responsive glass-card p-3" data-aos="fade-up">
+                <table class="table table-glass mb-0 align-middle">
+                    <thead>
+                    <tr>
+                        <th>Reference</th>
+                        <th>User</th>
+                        <th>Event</th>
+                        <th>Qty</th>
+                        <th>Amount</th>
+                        <th>Booked On</th>
+                        <th>Status</th>
+                    </tr>
+                    </thead>
+                    <tbody>
+                    <tr th:each="b : ${bookings}">
+                        <td th:text="${b.bookingReference}">EVT-XXXX</td>
+                        <td>
+                            <span th:text="${b.user.name}">User</span><br/>
+                            <small class="text-muted" th:text="${b.user.email}">email</small>
+                        </td>
+                        <td th:text="${b.event.title}">Event</td>
+                        <td th:text="${b.quantity}">1</td>
+                        <td>&#8377; <span th:text="${b.totalAmount}">0</span></td>
+                        <td th:text="${#temporals.format(b.bookingDate, 'dd MMM yyyy, hh:mm a')}">Date</td>
+                        <td><span th:class="'badge-status-' + ${#strings.toLowerCase(b.status)}" th:text="${b.status}">Status</span></td>
+                    </tr>
+                    </tbody>
+                </table>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

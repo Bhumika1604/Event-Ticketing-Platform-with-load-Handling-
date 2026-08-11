@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Your Ticket')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}" class="d-print-none"></nav>
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-7" data-aos="zoom-in">
+
+            <div class="d-flex justify-content-end mb-3 d-print-none">
+                <button onclick="window.print()" class="btn btn-gradient">
+                    <i class="bi bi-download me-2"></i>Download / Print Ticket
+                </button>
+            </div>
+
+            <div class="glass-card p-4 p-md-5" id="ticketCard" style="border: 1px dashed rgba(124,58,237,0.5);">
+                <div class="d-flex justify-content-between align-items-start mb-4">
+                    <div>
+                        <h4 class="navbar-brand-gradient mb-0"><i class="bi bi-ticket-perforated-fill me-1"></i>EventTix</h4>
+                        <small class="text-muted">E-Ticket</small>
+                    </div>
+                    <span class="badge-status-confirmed">CONFIRMED</span>
+                </div>
+
+                <h2 class="fw-bold mb-1" th:text="${booking.event.title}">Event Title</h2>
+                <p class="text-muted mb-4" th:text="${booking.event.category.name}">Category</p>
+
+                <hr class="border-secondary"/>
+
+                <div class="row g-3 my-2">
+                    <div class="col-6">
+                        <small class="text-muted d-block">Booking Reference</small>
+                        <strong th:text="${booking.bookingReference}">EVT-XXXX</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block">Ticket Holder</small>
+                        <strong th:text="${booking.user.name}">Name</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block">Venue</small>
+                        <strong th:text="${booking.event.venue} + ', ' + ${booking.event.city}">Venue</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block">Date &amp; Time</small>
+                        <strong th:text="${#temporals.format(booking.event.eventDate, 'dd MMM yyyy')} + ' at ' + ${#temporals.format(booking.event.eventTime, 'hh:mm a')}">Date</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block">Quantity</small>
+                        <strong th:text="${booking.quantity} + ' ticket(s)'">1</strong>
+                    </div>
+                    <div class="col-6">
+                        <small class="text-muted d-block">Amount Paid</small>
+                        <strong>&#8377; <span th:text="${booking.totalAmount}">0</span></strong>
+                    </div>
+                </div>
+
+                <hr class="border-secondary"/>
+
+                <div class="text-center mt-4">
+                    <div class="qr-box">
+                        <i class="bi bi-qr-code" style="font-size: 120px; color:#111;"></i>
+                    </div>
+                    <p class="text-muted small mt-2 mb-0">Present this ticket (screen or print) at the venue entrance</p>
+                    <p class="text-muted small">Booking ID: <span th:text="${booking.id}">0</span></p>
+                </div>
+            </div>
+
+            <div class="text-center mt-4 d-print-none">
+                <a th:href="@{/dashboard/bookings}" class="btn btn-outline-glass">
+                    <i class="bi bi-arrow-left me-2"></i>Back to My Bookings
+                </a>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}" class="d-print-none"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+
+<style>
+    @media print {
+        body { background: #fff !important; }
+        #ticketCard { border: 2px dashed #333 !important; color: #000 !important; background: #fff !important; }
+        #ticketCard * { color: #000 !important; }
+    }
+</style>
+</body>
+</html>

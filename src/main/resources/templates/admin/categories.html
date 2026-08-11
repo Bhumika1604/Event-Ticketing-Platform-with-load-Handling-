@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Manage Categories')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('categories')}"></div>
+
+        <main class="col-lg-10 py-5">
+            <div class="mb-4" data-aos="fade-up">
+                <h2 class="fw-bold">Manage Categories</h2>
+                <p class="text-muted">Create, edit and remove event categories</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4" data-aos="fade-right">
+                    <div class="glass-card p-4">
+                        <h5 class="fw-bold mb-3">
+                            <i class="bi bi-tag me-2"></i><span th:text="${categoryDto.id != null ? 'Edit Category' : 'Add Category'}">Add Category</span>
+                        </h5>
+                        <form th:action="@{/admin/categories/save}" th:object="${categoryDto}" method="post">
+                            <input type="hidden" th:field="*{id}"/>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Name</label>
+                                <input type="text" th:field="*{name}" class="form-control form-control-glass" placeholder="e.g. Music" required/>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Description</label>
+                                <textarea th:field="*{description}" rows="3" class="form-control form-control-glass" placeholder="Short description"></textarea>
+                            </div>
+                            <div class="mb-3">
+                                <label class="form-label text-muted small">Bootstrap Icon Class</label>
+                                <input type="text" th:field="*{icon}" class="form-control form-control-glass" placeholder="bi-music-note-beamed"/>
+                                <small class="text-muted">See <a href="https://icons.getbootstrap.com" target="_blank" rel="noopener" class="text-gradient">icons.getbootstrap.com</a></small>
+                            </div>
+                            <button type="submit" class="btn btn-gradient w-100">
+                                <i class="bi bi-save me-2"></i>Save Category
+                            </button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="col-lg-8" data-aos="fade-left">
+                    <div class="table-responsive glass-card p-3">
+                        <table class="table table-glass mb-0 align-middle">
+                            <thead>
+                            <tr>
+                                <th>Icon</th>
+                                <th>Name</th>
+                                <th>Description</th>
+                                <th>Events</th>
+                                <th>Actions</th>
+                            </tr>
+                            </thead>
+                            <tbody>
+                            <tr th:each="cat : ${categories}">
+                                <td><i th:class="'bi ' + ${cat.icon} + ' fs-4 text-gradient'"></i></td>
+                                <td th:text="${cat.name}">Name</td>
+                                <td th:text="${cat.description}">Description</td>
+                                <td th:text="${#lists.size(cat.events)}">0</td>
+                                <td>
+                                    <a th:href="@{/admin/categories/edit/{id}(id=${cat.id})}" class="btn btn-outline-glass btn-sm me-1">
+                                        <i class="bi bi-pencil"></i>
+                                    </a>
+                                    <form th:action="@{/admin/categories/delete/{id}(id=${cat.id})}" method="post" class="d-inline"
+                                          onsubmit="return confirm('Delete this category? Its events will also be removed.');">
+                                        <button type="submit" class="btn btn-outline-glass btn-sm text-danger">
+                                            <i class="bi bi-trash"></i>
+                                        </button>
+                                    </form>
+                                </td>
+                            </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

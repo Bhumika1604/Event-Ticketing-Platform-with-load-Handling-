@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Payment Successful')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6" data-aos="zoom-in">
+            <div class="glass-card p-4 p-md-5 text-center">
+                <div class="mb-4">
+                    <i class="bi bi-check-circle-fill display-1" style="color:#4ade80;"></i>
+                </div>
+                <h2 class="fw-bold mb-2">Payment Successful!</h2>
+                <p class="text-muted mb-4">Your booking has been confirmed. A confirmation email is on its way.</p>
+
+                <div class="glass-card p-4 mb-4 text-start" style="background: rgba(34,197,94,0.08);">
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Booking Reference</span>
+                        <strong th:text="${booking.bookingReference}">EVT-XXXX</strong>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Event</span>
+                        <span th:text="${booking.event.title}">Event</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Venue</span>
+                        <span th:text="${booking.event.venue} + ', ' + ${booking.event.city}">Venue</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Date</span>
+                        <span th:text="${#temporals.format(booking.event.eventDate, 'dd MMM yyyy')}">Date</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Tickets</span>
+                        <span th:text="${booking.quantity}">1</span>
+                    </div>
+                    <div class="d-flex justify-content-between mb-2">
+                        <span class="text-muted">Payment ID</span>
+                        <span th:text="${payment.razorpayPaymentId}">pay_xxx</span>
+                    </div>
+                    <div class="d-flex justify-content-between fw-bold fs-5">
+                        <span>Amount Paid</span>
+                        <span>&#8377; <span th:text="${payment.amount}">0</span></span>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <a th:href="@{/booking/ticket/{ref}(ref=${booking.bookingReference})}" class="btn btn-gradient w-100">
+                        <i class="bi bi-download me-2"></i>Download Ticket
+                    </a>
+                </div>
+
+                <div class="d-flex gap-3">
+                    <a th:href="@{/dashboard/bookings}" class="btn btn-gradient w-100">
+                        <i class="bi bi-journal-check me-2"></i>View Bookings
+                    </a>
+                    <a th:href="@{/events}" class="btn btn-outline-glass w-100">
+                        <i class="bi bi-search me-2"></i>Explore More
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

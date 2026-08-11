@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head(${isEdit} ? 'Edit Event' : 'Add Event')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<div class="container-fluid">
+    <div class="row">
+        <div th:replace="~{fragments/admin-sidebar :: sidebar('events')}"></div>
+
+        <main class="col-lg-10 py-5">
+            <div class="mb-4" data-aos="fade-up">
+                <h2 class="fw-bold" th:text="${isEdit} ? 'Edit Event' : 'Add New Event'">Add Event</h2>
+                <p class="text-muted">Fill in the event details below</p>
+            </div>
+
+            <div class="glass-card p-4 p-md-5" data-aos="fade-up">
+                <form th:action="@{/admin/events/save}" th:object="${eventDto}" method="post">
+                    <input type="hidden" th:field="*{id}"/>
+
+                    <div class="row g-3">
+                        <div class="col-md-8">
+                            <label class="form-label text-muted small">Event Title</label>
+                            <input type="text" th:field="*{title}" class="form-control form-control-glass" placeholder="Event title"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('title')}" th:errors="*{title}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Category</label>
+                            <select th:field="*{categoryId}" class="form-select form-select-glass">
+                                <option value="">Select Category</option>
+                                <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"></option>
+                            </select>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('categoryId')}" th:errors="*{categoryId}"></div>
+                        </div>
+
+                        <div class="col-12">
+                            <label class="form-label text-muted small">Description</label>
+                            <textarea th:field="*{description}" rows="4" class="form-control form-control-glass" placeholder="Event description"></textarea>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('description')}" th:errors="*{description}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Venue</label>
+                            <input type="text" th:field="*{venue}" class="form-control form-control-glass" placeholder="Venue name"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('venue')}" th:errors="*{venue}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">City</label>
+                            <input type="text" th:field="*{city}" class="form-control form-control-glass" placeholder="City"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('city')}" th:errors="*{city}"></div>
+                        </div>
+
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Event Date</label>
+                            <input type="date" th:field="*{eventDate}" class="form-control form-control-glass"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('eventDate')}" th:errors="*{eventDate}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Event Time</label>
+                            <input type="time" th:field="*{eventTime}" class="form-control form-control-glass"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('eventTime')}" th:errors="*{eventTime}"></div>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label text-muted small">Price (&#8377;)</label>
+                            <input type="number" step="0.01" th:field="*{price}" class="form-control form-control-glass" placeholder="0.00"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('price')}" th:errors="*{price}"></div>
+                        </div>
+
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Total Tickets</label>
+                            <input type="number" th:field="*{totalTickets}" class="form-control form-control-glass" placeholder="e.g. 200"/>
+                            <div class="text-danger small mt-1" th:if="${#fields.hasErrors('totalTickets')}" th:errors="*{totalTickets}"></div>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label text-muted small">Image URL</label>
+                            <input type="text" th:field="*{imageUrl}" class="form-control form-control-glass" placeholder="https://..."/>
+                        </div>
+
+                        <div class="col-12">
+                            <div class="form-check form-switch">
+                                <input class="form-check-input" type="checkbox" th:field="*{active}" id="activeSwitch"/>
+                                <label class="form-check-label text-muted" for="activeSwitch">Event is active and visible to users</label>
+                            </div>
+                        </div>
+
+                        <div class="col-12 d-flex gap-3 mt-3">
+                            <button type="submit" class="btn btn-gradient px-5">
+                                <i class="bi bi-save me-2"></i>Save Event
+                            </button>
+                            <a th:href="@{/admin/events}" class="btn btn-outline-glass px-5">Cancel</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </main>
+    </div>
+</div>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

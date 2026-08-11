@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+<div th:fragment="sidebar(active)" class="col-lg-2 d-none d-lg-block px-0">
+    <div class="sidebar-admin">
+        <a th:href="@{/admin/dashboard}" th:classappend="${active == 'dashboard'} ? 'active'">
+            <i class="bi bi-speedometer2"></i> Dashboard
+        </a>
+        <a th:href="@{/admin/categories}" th:classappend="${active == 'categories'} ? 'active'">
+            <i class="bi bi-tags"></i> Categories
+        </a>
+        <a th:href="@{/admin/events}" th:classappend="${active == 'events'} ? 'active'">
+            <i class="bi bi-calendar-event"></i> Events
+        </a>
+        <a th:href="@{/admin/bookings}" th:classappend="${active == 'bookings'} ? 'active'">
+            <i class="bi bi-journal-check"></i> Bookings
+        </a>
+        <a th:href="@{/admin/users}" th:classappend="${active == 'users'} ? 'active'">
+            <i class="bi bi-people"></i> Users
+        </a>
+        <hr class="border-secondary mx-3"/>
+        <a th:href="@{/}"><i class="bi bi-box-arrow-left"></i> Back to Site</a>
+    </div>
+</div>
+</body>
+</html>

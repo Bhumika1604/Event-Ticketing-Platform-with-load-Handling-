@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Browse Events')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="container py-5">
+    <div class="text-center mb-4" data-aos="fade-up">
+        <div class="divider-gradient mx-auto"></div>
+        <h2 class="section-title">Browse Events</h2>
+        <p class="section-subtitle">Search and filter to find exactly what you're looking for</p>
+    </div>
+
+    <form th:action="@{/events}" method="get" class="glass-card p-4 mb-5" data-aos="fade-up">
+        <div class="row g-3 align-items-end">
+            <div class="col-md-3">
+                <label class="form-label text-muted small">Keyword</label>
+                <input type="text" name="keyword" th:value="${keyword}" class="form-control form-control-glass" placeholder="Search events..."/>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-muted small">Category</label>
+                <select name="categoryId" class="form-select form-select-glass">
+                    <option value="">All Categories</option>
+                    <option th:each="cat : ${categories}" th:value="${cat.id}" th:text="${cat.name}"
+                            th:selected="${selectedCategoryId != null and selectedCategoryId == cat.id}"></option>
+                </select>
+            </div>
+            <div class="col-md-3">
+                <label class="form-label text-muted small">City</label>
+                <select name="city" class="form-select form-select-glass">
+                    <option value="">All Cities</option>
+                    <option th:each="c : ${cities}" th:value="${c}" th:text="${c}"
+                            th:selected="${selectedCity != null and selectedCity == c}"></option>
+                </select>
+            </div>
+            <div class="col-md-2">
+                <label class="form-label text-muted small">Date</label>
+                <input type="date" name="date" th:value="${selectedDate}" class="form-control form-control-glass"/>
+            </div>
+            <div class="col-md-1">
+                <button type="submit" class="btn btn-gradient w-100"><i class="bi bi-search"></i></button>
+            </div>
+        </div>
+    </form>
+
+    <div class="row g-4" th:if="${not #lists.isEmpty(events)}">
+        <div class="col-md-6 col-lg-4" th:each="event,iter : ${events}" data-aos="fade-up" th:attr="data-aos-delay=${iter.index % 3 * 80}">
+            <div class="glass-card h-100">
+                <img th:src="${event.imageUrl}" class="event-card-img w-100" th:alt="${event.title}"/>
+                <div class="p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge-category" th:text="${event.category.name}">Category</span>
+                        <span class="price-tag">&#8377; <span th:text="${event.price}">0</span></span>
+                    </div>
+                    <h5 class="fw-bold mb-2" th:text="${event.title}">Event Title</h5>
+                    <p class="text-muted small mb-3">
+                        <i class="bi bi-geo-alt me-1"></i><span th:text="${event.venue} + ', ' + ${event.city}">Venue</span><br/>
+                        <i class="bi bi-calendar3 me-1"></i><span th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy')}">Date</span>
+                    </p>
+                    <div class="d-flex justify-content-between align-items-center mb-3">
+                        <small class="text-muted"><i class="bi bi-ticket-perforated me-1"></i><span th:text="${event.availableTickets}">0</span> left</small>
+                    </div>
+                    <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-gradient w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="glass-card p-5 text-center" th:if="${#lists.isEmpty(events)}" data-aos="fade-up">
+        <i class="bi bi-emoji-frown display-4 text-muted mb-3 d-block"></i>
+        <h4>No events found</h4>
+        <p class="text-muted">Try adjusting your search filters.</p>
+        <a th:href="@{/events}" class="btn btn-gradient">Clear Filters</a>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

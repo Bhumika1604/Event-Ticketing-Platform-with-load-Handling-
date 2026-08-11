@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Home')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="hero-section">
+    <div class="container position-relative">
+        <div class="row align-items-center">
+            <div class="col-lg-7" data-aos="fade-up">
+                <span class="badge-category mb-3 d-inline-block"><i class="bi bi-stars me-1"></i>India's Premium Event Platform</span>
+                <h1 class="hero-title mb-4">Discover &amp; Book <span class="hero-gradient-text">Unforgettable Events</span> Near You</h1>
+                <p class="hero-subtitle mb-4">From electrifying concerts to thrilling sports finals, stand-up comedy
+                    to tech summits &mdash; find your next experience and book tickets in seconds.</p>
+                <div class="d-flex flex-wrap gap-3">
+                    <a th:href="@{/events}" class="btn btn-gradient btn-lg"><i class="bi bi-search me-2"></i>Browse Events</a>
+                    <a th:href="@{/register}" class="btn btn-outline-glass btn-lg"><i class="bi bi-person-plus me-2"></i>Join Now</a>
+                </div>
+                <div class="d-flex gap-4 mt-5">
+                    <div>
+                        <h3 class="fw-bold mb-0" th:text="${totalEvents}">10</h3>
+                        <small class="text-muted">Live Events</small>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold mb-0">50K+</h3>
+                        <small class="text-muted">Happy Users</small>
+                    </div>
+                    <div>
+                        <h3 class="fw-bold mb-0">100%</h3>
+                        <small class="text-muted">Secure Payments</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="text-center" data-aos="fade-up">
+        <div class="divider-gradient mx-auto"></div>
+        <h2 class="section-title">Explore Categories</h2>
+        <p class="section-subtitle">Pick your interest and find the perfect event</p>
+    </div>
+    <div class="row g-4">
+        <div class="col-6 col-md-4 col-lg-2" th:each="cat,iter : ${categories}" data-aos="zoom-in" th:attr="data-aos-delay=${iter.index * 60}">
+            <a th:href="@{/events(categoryId=${cat.id})}" class="category-pill">
+                <i th:class="'bi ' + ${cat.icon}"></i>
+                <div class="mt-2 fw-semibold" th:text="${cat.name}">Category</div>
+            </a>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5">
+    <div class="d-flex justify-content-between align-items-end mb-3" data-aos="fade-up">
+        <div>
+            <div class="divider-gradient"></div>
+            <h2 class="section-title mb-0">Featured Events</h2>
+            <p class="section-subtitle">Handpicked events you shouldn't miss</p>
+        </div>
+        <a th:href="@{/events}" class="btn btn-outline-glass d-none d-md-inline-block">View All <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+    <div class="row g-4">
+        <div class="col-md-6 col-lg-4" th:each="event,iter : ${featuredEvents}" data-aos="fade-up" th:attr="data-aos-delay=${iter.index * 80}">
+            <div class="glass-card h-100">
+                <img th:src="${event.imageUrl}" class="event-card-img w-100" th:alt="${event.title}"/>
+                <div class="p-4">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge-category" th:text="${event.category.name}">Category</span>
+                        <span class="price-tag">&#8377; <span th:text="${event.price}">0</span></span>
+                    </div>
+                    <h5 class="fw-bold mb-2" th:text="${event.title}">Event Title</h5>
+                    <p class="text-muted small mb-3">
+                        <i class="bi bi-geo-alt me-1"></i><span th:text="${event.venue} + ', ' + ${event.city}">Venue</span><br/>
+                        <i class="bi bi-calendar3 me-1"></i><span th:text="${#temporals.format(event.eventDate, 'dd MMM yyyy')}">Date</span>
+                        &nbsp;<i class="bi bi-clock me-1"></i><span th:text="${#temporals.format(event.eventTime, 'hh:mm a')}">Time</span>
+                    </p>
+                    <a th:href="@{/events/{id}(id=${event.id})}" class="btn btn-gradient w-100">View Details</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="container py-5 mb-5">
+    <div class="glass-card p-5 text-center" data-aos="zoom-in">
+        <h2 class="section-title">Ready to experience something amazing?</h2>
+        <p class="section-subtitle mb-4">Create your free account and start booking tickets today.</p>
+        <a th:href="@{/register}" class="btn btn-gradient btn-lg px-5">Get Started <i class="bi bi-arrow-right ms-1"></i></a>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>

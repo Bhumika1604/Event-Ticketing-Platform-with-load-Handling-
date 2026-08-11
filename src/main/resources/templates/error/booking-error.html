@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/head :: head('Booking Error')}"></head>
+<body>
+<nav th:replace="~{fragments/navbar :: navbar}"></nav>
+
+<section class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-lg-6 text-center" data-aos="zoom-in">
+            <i class="bi bi-exclamation-triangle display-1 mb-4 d-block" style="color:#facc15;"></i>
+            <h2 class="fw-bold mb-3">Unable to Complete Booking</h2>
+            <p class="text-muted mb-4" th:text="${message} ?: 'Something went wrong while processing your booking.'">Message</p>
+            <a th:href="@{/events}" class="btn btn-gradient btn-lg"><i class="bi bi-search me-2"></i>Browse Other Events</a>
+        </div>
+    </div>
+</section>
+
+<footer th:replace="~{fragments/footer :: footer}"></footer>
+<div th:replace="~{fragments/scripts :: scripts}"></div>
+</body>
+</html>
