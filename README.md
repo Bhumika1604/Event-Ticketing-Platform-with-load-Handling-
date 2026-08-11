@@ -169,7 +169,7 @@ Event-Ticketing-System/
 ├── README.md
 └── .gitignore
 ---
-📋 Prerequisites
+## 📋 Prerequisites
 
 Before running the project, install:
 
